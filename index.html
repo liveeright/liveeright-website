@@ -613,5 +613,16 @@ $("#nlF").addEventListener("submit",async e=>{e.preventDefault();
  if(sent||saved){$("#nlE").value="";note.textContent="Thanks! You're on the list."}
  else{window.open(wa("Hi LiveeRight, please add me to your newsletter. My email: "+em),"_blank");note.textContent="We couldn't reach our mail server, so WhatsApp has opened. Please tap Send to subscribe."}});
 </script>
+<button onclick="testCloud()" style="background:#111;color:#fff;padding:12px;border-radius:8px;width:100%;margin:10px 0;">Test Cloud</button>
+<script>
+async function testCloud(){
+  try{
+    const r = await db.collection('listings').add({title:'TEST', price:1, createdAt: new Date().toISOString()});
+    alert('CLOUD WORKS! Doc ID: ' + r.id);
+  }catch(e){
+    alert('CLOUD FAILED: ' + e.message);
+  }
+}
+</script>
 </body>
 </html>
