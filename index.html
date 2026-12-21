@@ -166,7 +166,7 @@ function clean(p){const s=v=>String(v==null?"":v).replace(/[<>"`]/g,"").trim();
  return{id:+p.id||0,name:s(p.name),state:s(p.state)||"Lagos",location:s(p.location),area:s(p.area||p.location),type,price:Math.max(0,+p.price||0),per,beds:Math.max(0,+p.beds||0),baths:Math.max(0,+p.baths||0),agent:s(p.agent),img,desc:s(p.desc),features:(Array.isArray(p.features)?p.features:[]).map(s).filter(Boolean)}}
 function norm(a){const m=a.map(clean);let mx=Math.max(0,...m.map(x=>x.id));const seen=new Set();m.forEach(x=>{if(!x.id||seen.has(x.id))x.id=++mx;seen.add(x.id)});return m}
 function loadProps(){try{const r=localStorage.getItem(KEY);if(r!==null){const a=JSON.parse(r);if(Array.isArray(a))return norm(a)}}catch(e){}return norm(DEFAULT_PROPERTIES)}
-function saveProps(){try{localStorage.setItem(KEY,JSON.stringify(properties))}catch(e){if(!CLOUD)alert("Could not save in this browser (storage is full or blocked). Your change shows now but will be lost on reload. Use smaller photos or Unsplash links, or Export a backup.")}if(CLOUD&&window.cloudPush)cloudPush();render();aRender()}
+function saveProps(){try{localStorage.setItem(KEY,JSON.stringify(properties))}catch(e){if(!CLOUD)alert("Could not save in this browser (storage is full or blocked). Your change shows now but will be lost on reload. Use smaller photos or Unsplash links, or Export a backup.")}if(CLOUD)cloudPush();render();aRender()}
 let properties=loadProps();
 </script>
 
