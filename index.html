@@ -616,8 +616,10 @@ $("#nlF").addEventListener("submit",async e=>{e.preventDefault();
 <button onclick="testCloud()" style="background:#111;color:#fff;padding:12px;border-radius:8px;width:100%;margin:10px 0;">Test Cloud</button>
 <script>
 async function testCloud(){
+  alert('firebase is: ' + typeof firebase + ' | db is: ' + typeof db);
   try{
-    const r = await db.collection('listings').add({title:'TEST', price:1, createdAt: new Date().toISOString()});
+    const mydb = (typeof db !== 'undefined' && db) ? db : firebase.firestore();
+    const r = await mydb.collection('listings').add({title:'TEST', price:1, createdAt: new Date().toISOString()});
     alert('CLOUD WORKS! Doc ID: ' + r.id);
   }catch(e){
     alert('CLOUD FAILED: ' + e.message);
