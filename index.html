@@ -471,7 +471,7 @@ $("#aForm").onsubmit=e=>{e.preventDefault();
  const id=+$("#eId").value||Math.max(0,...properties.map(p=>p.id))+1;
  const o=clean({id,name:$("#eName").value,area:$("#eArea").value,state:$("#eState").value,location:$("#eLoc").value,type:$("#eType").value,price:$("#ePrice").value,per:$("#ePer").value,beds:$("#eBeds").value,baths:$("#eBaths").value,agent:$("#eAgent").value,img,desc:$("#eDesc").value,features:$("#eFeat").value.split(/[,\n]/)});
  const i=properties.findIndex(p=>p.id===id);if(i>-1)properties[i]=o;else properties.push(o);
- saveProps();$("#aForm").hidden=true};
+ saveProps();cloudPush();$('aForm').hidden=true;
 function aDel(id){delId=id;aRender()}
 function aDelYes(id){const i=properties.findIndex(x=>x.id===id);if(i<0)return;undo={p:properties[i],i};properties.splice(i,1);delId=0;if(+$("#eId").value===id)$("#aForm").hidden=true;saveProps();const u=$("#aUndo");u.hidden=false;u.innerHTML=`<span>Deleted "${undo.p.name}, ${undo.p.area}".</span><button class="btn b-or" onclick="aUndo()">Undo</button>`;clearTimeout(undoT);undoT=setTimeout(()=>{u.hidden=true;undo=null},10000)}
 function aUndo(){if(!undo)return;properties.splice(undo.i,0,undo.p);undo=null;clearTimeout(undoT);$("#aUndo").hidden=true;saveProps()}
