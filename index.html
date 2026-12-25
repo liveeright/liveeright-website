@@ -625,7 +625,7 @@ if(CLOUD){
    if(snap.metadata&&snap.metadata.fromCache&&snap.empty)return; /* wait for the real answer from the server */
    cloudIds=new Set(snap.docs.map(d=>d.id));let list;
    if(snap.empty){let seeded=false;try{seeded=(await db.doc("meta/site").get()).exists}catch(x){}if(t!==snapTick)return;list=seeded?[]:norm(DEFAULT_PROPERTIES)}
-   else list=norm(snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id));
+   else list=norm(snap.docs.map(d=>d.data()).filter(d=>d&&d.name&&d.img).sort((a,b)=>a.id-b.id)); /* ignore blank or test documents */
    properties=list;try{localStorage.setItem(KEY,JSON.stringify(properties))}catch(x){}
    render();if(adm.classList.contains("open")&&ok())aRender()},e=>{console.warn("Listings sync failed",e);liveStatus("Could not load the live listings ("+(e.code||e.message)+"). Check the Firestore rules.","err")});
   auth.onAuthStateChanged(async u=>{const vis=u&&((u.email&&u.email.endsWith(DOM))||(u.providerData||[]).some(p=>p.providerId==="google.com"));
