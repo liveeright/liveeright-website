@@ -116,6 +116,8 @@ section{padding:54px 0}.hero{padding:80px 0 90px}
 #lmodal,#umodal,#pmodal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 #lmodal.open,#umodal.open,#pmodal.open{display:flex}
 .lbox{background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:28px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border:1.5px solid #dadce0;border-radius:8px;background:#fff;color:#3c4043;font:600 .95rem Poppins,sans-serif;cursor:pointer}.gbtn:hover{background:#f6f8fe}
+.gor{text-align:center;color:var(--mute);font-size:.8rem}
 .uerr{color:#d92d20;font-size:.85rem;min-height:1.2em}
 .lbox h3{color:var(--blue);font-size:1.4rem;margin-bottom:4px}.lbox .lsub{color:var(--mute);font-size:.9rem;margin-bottom:16px}
 #lx,#ux,#px{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#eef0f8;font-size:1.3rem;cursor:pointer}
@@ -158,7 +160,7 @@ const SIGNIN_WEBHOOK = ""; // OPTIONAL: paste a Google Apps Script web-app URL h
    a saved visitor/sign-in list and saved enquiries. Leave apiKey empty to run without a backend. */
 const FIREBASE_CONFIG = {apiKey:"AIzaSyDFo7cFfL04609-eLs0g_7od_SoEZKG5O0",authDomain:"liveeright-c74a5.firebaseapp.com",projectId:"liveeright-c74a5",storageBucket:"liveeright-c74a5.firebasestorage.app",messagingSenderId:"639017665974",appId:"1:639017665974:web:29d7e3040cbc413362ed17"};
 const CLOUD = !!FIREBASE_CONFIG.apiKey;
-const ADMIN_UIDS = ["UD521bJXvDY4Np8XvIyz0IqdAZz1"]; // Firebase User UIDs allowed to open Admin (the Firestore rules do the real protection)
+const ADMIN_UIDS = ["UD521bJXvDY4Np8XvIyz0IqdAZz1","iBlppVTjikOh6qYCbpl5fZ8vnB62"]; // Firebase User UIDs allowed to open Admin (the Firestore rules do the real protection)
 const NEWSLETTER_EMAIL = "liveerightrealestate@gmail.com"; // every newsletter signup is emailed to this address (sent through FormSubmit.co)
 const STATES=["Lagos","Ogun","Abuja","Calabar","Enugu","Kaduna","Jos"],LOCS=["Lekki","Ikoyi","Yaba","Ikeja","Surulere","Ajah"],TYPES=["Rent","Buy","Shortlet","Managed"],KEY=CLOUD?"lr_cloud_cache":"lr_props_v1";
 function clean(p){const s=v=>String(v==null?"":v).replace(/[<>"`]/g,"").trim();
@@ -264,7 +266,7 @@ let properties=loadProps();
  <div id="nlMsg" role="status"></div>
 </div>
 <div class="copy" style="max-width:640px;margin:22px auto 0">We collect your name and phone number only to respond to your enquiries. We never sell your data. <a href="#privacy" style="color:#bbb;text-decoration:underline">Read our Privacy Notice</a>.</div>
-<div class="copy" style="margin-top:8px">© <span id="yr"></span> LiveeRight Real Estate. All rights reserved. · <a href="#privacy" style="color:#888">Privacy</a></div>
+<div class="copy" style="margin-top:8px">© <span id="yr"></span> LiveeRight Real Estate. All rights reserved. · <a href="#privacy" style="color:#888">Privacy</a> <span style="color:#555">· v26.12.25b</span></div>
 <div style="text-align:center;margin-top:16px"><a href="#admin" id="adminLink" role="button" style="display:inline-block;padding:11px 24px;border:1px solid #666;border-radius:999px;color:#fff;font-size:.9rem;font-weight:500;cursor:pointer;position:relative;z-index:2;-webkit-tap-highlight-color:rgba(250,164,19,.4)">🔒 Admin login</a></div></div></footer>
 
 <a class="wafab wa-link" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg></a>
@@ -274,7 +276,7 @@ let properties=loadProps();
  <h3>Privacy Notice</h3><p class="lsub">Last updated: December 2026</p>
  <div style="font-size:.9rem;display:grid;gap:10px">
   <p><b>Who we are.</b> LiveeRight Real Estate (Liveeright.space) is responsible for your information. Contact us on +234 706 700 5725 or liveerightrealestate@gmail.com.</p>
-  <p><b>What we collect.</b> Your name, phone number and, if you give it, your email, plus whatever you type into our forms (such as budget, areas you like, pickup and delivery addresses and preferred dates). If you create an account we also record when you sign up and log in.</p>
+  <p><b>What we collect.</b> Your name, phone number and, if you give it, your email, plus whatever you type into our forms (such as budget, areas you like, pickup and delivery addresses and preferred dates). If you create an account we also record when you sign up and log in. If you sign in with Google, we receive your name and email address from Google.</p>
   <p><b>Why.</b> To reply to your enquiries, arrange inspections, pickups and bookings, show you relevant listings, send our newsletter if you subscribe, keep our records and improve our service.</p>
   <p><b>Who sees it.</b> Our agents and staff. We never sell your information. We share it only with partners needed to serve your request (for example movers), with the service providers that run this website (such as Google Firebase, WhatsApp and our email-delivery provider), or when the law requires.</p>
   <p><b>How long.</b> Only as long as needed for the purposes above, or as the law requires.</p>
@@ -287,6 +289,7 @@ let properties=loadProps();
  <button id="ux" aria-label="Close">×</button>
  <form id="uLoginF">
   <div><h3>Welcome back</h3><p class="lsub">Log in to save your details and make enquiries faster.</p></div>
+  <button type="button" class="gbtn" data-google hidden><span style="font-weight:700;font-size:1.2rem;color:#4285F4">G</span> Continue with Google</button><div class="gor" data-google hidden>or use your phone number</div>
   <div><label id="uLlab">Phone or email</label><input id="uLid" required autocomplete="username" placeholder="0801 234 5678 or you@email.com"></div>
   <div><label>Password</label><input id="uLpw" type="password" required autocomplete="current-password"></div>
   <label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:.85rem;letter-spacing:0"><input type="checkbox" id="uKeep" checked style="width:auto"> Keep me signed in on this device</label>
@@ -296,6 +299,7 @@ let properties=loadProps();
  </form>
  <form id="uSignF" hidden>
   <div><h3>Create your account</h3><p class="lsub">Takes 30 seconds. We'll use it to prefill your enquiries.</p></div>
+  <button type="button" class="gbtn" data-google hidden><span style="font-weight:700;font-size:1.2rem;color:#4285F4">G</span> Continue with Google</button><div class="gor" data-google hidden>or use your phone number</div>
   <div><label>Full name</label><input id="uSn" required autocomplete="name"></div>
   <div><label>Phone (WhatsApp)</label><input id="uSp" type="tel" required autocomplete="tel" placeholder="e.g. 0801 234 5678"></div>
   <div><label>Email (optional)</label><input id="uSe" type="email" autocomplete="email"></div>
@@ -345,7 +349,7 @@ let properties=loadProps();
  <div id="aMain" hidden>
   <div class="ahead"><h3>Manage Listings (<span id="aN"></span>)</h3><div class="aact"><button class="btn b-or" id="aAdd">+ Add listing</button><button class="btn b-gr" id="aOut">Log out</button><button class="btn b-bl" data-close>Close</button></div></div>
   <div id="aLive" style="padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.88rem"></div>
-  <div class="atools"><button class="btn b-gr" id="aExp">Export backup</button><button class="btn b-gr" id="aImpB">Import backup</button><input type="file" id="aImp" accept=".json" hidden><button class="btn b-gr" id="aCode">Copy as code</button><button class="btn b-gr" id="aReset">Reset to defaults</button></div>
+  <div class="atools"><button class="btn b-gr" id="aExp">Export backup</button><button class="btn b-gr" id="aImpB">Import backup</button><input type="file" id="aImp" accept=".json" hidden><button class="btn b-gr" id="aCode">Copy as code</button><button class="btn b-gr" id="aReset">Reset to defaults</button><button class="btn b-gr" id="aSamp">Remove sample listings</button><button class="btn b-gr" id="aTest" hidden>Check what visitors see</button></div>
   <form id="aForm" hidden style="background:var(--bg);padding:18px;border-radius:12px;margin-bottom:18px">
    <h4 id="aFT" style="color:var(--blue)">Add listing</h4><input type="hidden" id="eId">
    <div class="g2">
@@ -515,7 +519,7 @@ function ping(ev,u){if(!SIGNIN_WEBHOOK)return;try{fetch(SIGNIN_WEBHOOK,{method:"
 function prefill(){const s=getSession();if(!s)return;[["cn",s.name],["cp",s.phone],["lName",s.name],["lPhone",s.phone]].forEach(([id,v])=>{const el=$("#"+id);if(el&&!el.value)el.value=v||""})}
 function uUI(){const s=getSession();$("#loginBtn").textContent=s?"Hi, "+s.name.split(" ")[0]:"Log in"}
 function uView(v){["uLoginF","uSignF","uAcct"].forEach(id=>$("#"+id).hidden=id!==v);$("#uLerr").textContent="";$("#uSerr").textContent=""}
-function openU(){const s=getSession();if(s){$("#uAN").textContent=s.name;$("#uAP").textContent=s.phone+(s.email?" · "+s.email:"");uView("uAcct")}else uView("uLoginF");um.classList.add("open");document.body.style.overflow="hidden"}
+function openU(){const s=getSession();if(s){$("#uAN").textContent=s.name;$("#uAP").textContent=[s.phone,s.email].filter(Boolean).join(" · ");uView("uAcct")}else uView("uLoginF");um.classList.add("open");document.body.style.overflow="hidden"}
 function closeU(){um.classList.remove("open");document.body.style.overflow=""}
 function begin(u,keep,ev){const s={id:u.id,name:u.name,phone:u.phone,email:u.email||""};
  try{sessionStorage.removeItem(SK);localStorage.removeItem(SK);(keep?localStorage:sessionStorage).setItem(SK,JSON.stringify(s))}catch(e){}
@@ -549,6 +553,12 @@ document.querySelectorAll("a[href='#privacy']").forEach(a=>a.onclick=e=>{e.preve
 $("#px").onclick=closeP;pm.addEventListener("click",e=>{if(e.target.id==="pmodal")closeP()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
 if(location.hash==="#privacy")openP();
+let sampArm=0;
+$("#aSamp").onclick=function(){const b=this;
+ if(!sampArm){b.textContent="Click again to confirm";sampArm=setTimeout(()=>{sampArm=0;b.textContent="Remove sample listings"},5000);return}
+ clearTimeout(sampArm);sampArm=0;b.textContent="Remove sample listings";
+ const same=p=>DEFAULT_PROPERTIES.some(d=>d.id===p.id&&d.name===p.name&&d.price===p.price);
+ properties=properties.filter(p=>!same(p));saveProps()};
 
 let auth,db,cloudIds=new Set(),cUsers=[],cLogins=[],cLeads=[],cNews=[];
 const DOM="@users.liveeright.space",TS=()=>firebase.firestore.FieldValue.serverTimestamp();
@@ -557,10 +567,16 @@ function saveLead(kind,d){if(!CLOUD||!db)return;db.collection("leads").add({kind
 const LIVEMSG="Connected: every change you save goes live instantly for all visitors.";
 function liveStatus(t,k){const el=$("#aLive"),c={ok:["#E7F7EC","#137333"],warn:["#FFF4DD","#8a5a00"],err:["#FDECEA","#b3261e"]}[k];el.textContent=(k==="ok"?"● ":k==="err"?"✕ ":"⚠ ")+t;el.style.background=c[0];el.style.color=c[1]}
 liveStatus(CLOUD?"Connecting to the live site...":"Not live yet: changes only show in this browser. Add your Firebase details (FIREBASE_CONFIG near the top of the file) to publish to every visitor instantly.","warn");
+async function visitorCheck(){
+ try{const r=await fetch("https://firestore.googleapis.com/v1/projects/"+FIREBASE_CONFIG.projectId+"/databases/(default)/documents/listings?pageSize=100&key="+FIREBASE_CONFIG.apiKey),j=await r.json();
+  if(!r.ok){liveStatus("Visitors can NOT read your listings ("+((j.error&&j.error.status)||r.status)+"). Publish the Firestore rules again.","err");return}
+  const n=(j.documents||[]).length;
+  liveStatus(n?"Checked as a visitor: "+n+" live listing"+(n===1?"":"s")+" can be seen by everyone right now.":"Visitors can reach the database, but it has no listings yet. Add one and click Save & publish live.",n?"ok":"warn")
+ }catch(x){liveStatus("Could not run the visitor check ("+x.message+"). Open the site in a private window on another phone instead.","warn")}}
 function cloudPush(){if(!db)return;const b=db.batch(),col=db.collection("listings"),ids=new Set(properties.map(p=>""+p.id));
  properties.forEach(p=>b.set(col.doc(""+p.id),p));cloudIds.forEach(i=>{if(!ids.has(i))b.delete(col.doc(i))});
  b.set(db.doc("meta/site"),{seeded:true,updated:Date.now()});
- liveStatus("Publishing...","warn");b.commit().then(()=>{liveStatus("Published. Your change is live now for every visitor.","ok");setTimeout(()=>liveStatus(LIVEMSG,"ok"),5000)}).catch(e=>{liveStatus("Not published ("+(e.code||e.message)+"). Check that you are logged in as admin and the Firestore rules are set.","err");alert("Could not publish ("+(e.code||e.message)+"). Make sure you are logged in as admin.")})}
+ liveStatus("Publishing...","warn");b.commit().then(()=>{liveStatus("Published. Your change is live now for every visitor.","ok");setTimeout(visitorCheck,1500)}).catch(e=>{liveStatus("Not published ("+(e.code||e.message)+"). Check that you are logged in as admin and the Firestore rules are set.","err");alert("Could not publish ("+(e.code||e.message)+"). Make sure you are logged in as admin.")})}
 function cRender(){const r=t=>`<div style="padding:6px 0;border-bottom:1px solid #eceef7;font-size:.85rem">${t}</div>`;
  $("#vN").textContent=cUsers.length;
  $("#vList").innerHTML=`<p style="margin:8px 0;font-weight:600">Registered visitors (${cUsers.length})</p>`+(cUsers.map(x=>r(`<b>${esc(x.name)}</b> · ${esc(x.phone)}${x.email?" · "+esc(x.email):""} · joined ${fmt(x.created)}`)).join("")||"<p>None yet.</p>")+`<p style="margin:14px 0 8px;font-weight:600">Recent sign-ins</p>`+(cLogins.map(x=>r(`<b>${esc(x.name)}</b> · ${esc(x.phone)} · ${x.event==="signup"?"Signed up":"Logged in"} · ${fmt(x.time)}`)).join("")||"<p>None yet.</p>");
@@ -571,7 +587,7 @@ async function cloudAdminLoad(){try{const g=(c,f,n)=>db.collection(c).orderBy(f,
  cUsers=u.docs.map(d=>d.data());cLogins=l.docs.map(d=>d.data());cLeads=q.docs.map(d=>d.data());cNews=n.docs.map(d=>d.data());cRender()}catch(e){console.warn("Admin data not loaded",e)}}
 
 if(CLOUD){
- const msg=c=>({"auth/email-already-in-use":"An account with this phone number already exists. Please log in.","auth/invalid-credential":"Wrong phone number or password.","auth/wrong-password":"Wrong phone number or password.","auth/user-not-found":"Wrong phone number or password.","auth/invalid-email":"Please check the phone number or email.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"No connection. Please check your internet and try again.","permission-denied":"Not allowed. Check the Firestore rules.","cloud/not-ready":"Still connecting. Please try again in a moment."}[c]||"Something went wrong. Please try again.");
+ const msg=c=>({"auth/email-already-in-use":"An account with this phone number already exists. Please log in.","auth/invalid-credential":"Wrong phone number or password.","auth/wrong-password":"Wrong phone number or password.","auth/user-not-found":"Wrong phone number or password.","auth/invalid-email":"Please check the phone number or email.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"No connection. Please check your internet and try again.","permission-denied":"Not allowed. Check the Firestore rules.","auth/unauthorized-domain":"This website address is not authorised in Firebase yet (Authentication > Settings > Authorized domains).","auth/popup-closed-by-user":"Google sign-in was cancelled.","auth/cancelled-popup-request":"Google sign-in was cancelled.","auth/popup-blocked":"Your browser blocked the Google pop-up. Please allow pop-ups and try again.","auth/operation-not-allowed":"Google sign-in is not switched on in Firebase yet.","cloud/not-ready":"Still connecting. Please try again in a moment."}[c]||"Something went wrong. Please try again.");
  const need=()=>{if(!auth||!db)throw{code:"cloud/not-ready"}};
  const persist=k=>auth.setPersistence(k?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
  async function afterAuth(user,ev,prof){let p=prof;if(!p){const d=await db.doc("users/"+user.uid).get();p=d.exists?d.data():{name:"Friend",phone:user.email.split("@")[0],email:""}}
@@ -590,19 +606,29 @@ if(CLOUD){
  $("#aLogin").onsubmit=async e=>{e.preventDefault();const er=$("#aErr");try{need();await persist(false);const c=await auth.signInWithEmailAndPassword($("#aEm").value.trim(),$("#aPw").value);
   const a=await db.doc("admins/"+c.user.uid).get().catch(()=>({exists:false}));if(!a.exists&&!ADMIN_UIDS.includes(c.user.uid)){await auth.signOut();er.textContent="This account is not an admin.";return}
   try{sessionStorage.setItem("lr_admin","1")}catch(x){}$("#aPw").value="";er.textContent="";showAdmin();cloudAdminLoad()}catch(x){er.textContent=msg(x.code).replace("phone number","email")+" ["+(x.code||x.message)+"]"}};
+ document.querySelectorAll("[data-google]").forEach(x=>x.hidden=false);
+ async function googleSignIn(){const set=t=>{$("#uLerr").textContent=t;$("#uSerr").textContent=t};set("");
+  try{need();await persist(true);const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),u=c.user,ref=db.doc("users/"+u.uid),d=await ref.get();let p;
+   if(d.exists)p=d.data();else{p={name:u.displayName||"Friend",phone:"",email:(u.email||"").toLowerCase(),created:TS()};await ref.set(p)}
+   $("#uKeep").checked=true;await afterAuth(u,d.exists?"login":"signup",p)}catch(x){set(msg(x.code))}}
+ document.querySelectorAll("button[data-google]").forEach(b=>b.onclick=googleSignIn);
+ try{$("#aTest").hidden=false;$("#aTest").onclick=()=>{liveStatus("Checking as an anonymous visitor...","warn");visitorCheck()}}catch(e){}
  $("#aOut").onclick=()=>{if(auth)auth.signOut();try{sessionStorage.removeItem("lr_admin")}catch(x){}$("#aForm").hidden=true;showAdmin()};
  (async()=>{
   const L=u=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=u;t.onload=res;t.onerror=()=>rej(new Error("Could not load "+u));document.head.appendChild(t)});
   const B="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
   await L(B+"app-compat.js");await Promise.all([L(B+"auth-compat.js"),L(B+"firestore-compat.js")]);
   firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();liveStatus(LIVEMSG,"ok");
+  let snapTick=0;
   db.collection("listings").onSnapshot(async snap=>{
-   cloudIds=new Set(snap.docs.map(d=>d.id));
-   if(snap.empty){let seeded=false;try{seeded=(await db.doc("meta/site").get()).exists}catch(x){}properties=seeded?[]:norm(DEFAULT_PROPERTIES)}
-   else properties=norm(snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id));
-   try{localStorage.setItem(KEY,JSON.stringify(properties))}catch(x){}
+   const t=++snapTick;
+   if(snap.metadata&&snap.metadata.fromCache&&snap.empty)return; /* wait for the real answer from the server */
+   cloudIds=new Set(snap.docs.map(d=>d.id));let list;
+   if(snap.empty){let seeded=false;try{seeded=(await db.doc("meta/site").get()).exists}catch(x){}if(t!==snapTick)return;list=seeded?[]:norm(DEFAULT_PROPERTIES)}
+   else list=norm(snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id));
+   properties=list;try{localStorage.setItem(KEY,JSON.stringify(properties))}catch(x){}
    render();if(adm.classList.contains("open")&&ok())aRender()},e=>{console.warn("Listings sync failed",e);liveStatus("Could not load the live listings ("+(e.code||e.message)+"). Check the Firestore rules.","err")});
-  auth.onAuthStateChanged(async u=>{const vis=u&&u.email&&u.email.endsWith(DOM);
+  auth.onAuthStateChanged(async u=>{const vis=u&&((u.email&&u.email.endsWith(DOM))||(u.providerData||[]).some(p=>p.providerId==="google.com"));
    if(vis&&!getSession()){try{const d=await db.doc("users/"+u.uid).get();if(d.exists){const p=d.data();localStorage.setItem(SK,JSON.stringify({id:u.uid,name:p.name,phone:p.phone,email:p.email||""}));uUI();prefill()}}catch(x){}}
    if(!vis&&getSession()){try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(x){}uUI()}
    if(u&&!vis&&ok())cloudAdminLoad()});
