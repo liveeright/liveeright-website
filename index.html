@@ -153,7 +153,7 @@ const DEFAULT_PROPERTIES = [
  {id:9,name:"3-Bed Terrace",state:"Lagos",location:"Ajah",area:"Ajah",type:"Rent",price:3200000,beds:3,baths:3,agent:"Aniekan",img:"photo-1570129477492-45c003edd2be",desc:"Newly built 3-bedroom terrace in a secure Ajah estate. Open-plan living area, en-suite bedrooms and a small private garden.",features:["Estate security","Open-plan living","Private garden","En-suite rooms","Car park","Good drainage"]}
 ];
 /* ===== END LISTINGS ===== */
-const ADMIN_PASS = "liveeright247@"; // CHANGE THIS: password for the Admin panel (footer > Admin)
+const ADMIN_PASS = "liveeright247"; // CHANGE THIS: password for the Admin panel (footer > Admin)
 const SIGNIN_WEBHOOK = ""; // OPTIONAL: paste a Google Apps Script web-app URL here to record every visitor sign-up and login in a Google Sheet
 /* ===== REAL BACKEND (Firebase) =====
    Paste your Firebase web-app config below to turn on: shared listings editable from Admin, real visitor accounts,
@@ -397,7 +397,7 @@ const icons={
  Instagram:"M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z",
  LinkedIn:"M4.500 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zm6 0h3v1.700c.6-1 1.900-2 3.800-2 3.400 0 4.200 2.200 4.200 5.200V21h-3v-6.200c0-1.500 0-3-1.900-3s-2.100 1.400-2.100 2.900V21H9z"
 };
-const links={Facebook:"https://facebook.com/liveeright",X:"https://x.com/liveeright",Instagram:"https://instagram.com/liveeright",LinkedIn:"https://linkedin.com/company/liveeright"};
+const links={Facebook:"https://www.facebook.com/share/1G3q2TbLfn/",X:"https://x.com/liveeright",Instagram:"https://www.instagram.com/liveeright.space",LinkedIn:"https://www.linkedin.com/in/liveeright-real-estate-46b38a456"};
 const socHTML=Object.keys(icons).map(k=>`<a href="${links[k]}" target="_blank" rel="noopener" aria-label="${k} @liveeright"><svg viewBox="0 0 24 24"><path d="${icons[k]}"/></svg></a>`).join("");
 $("#soc1").innerHTML=socHTML;$("#soc2").innerHTML=socHTML;
 
@@ -587,7 +587,7 @@ async function cloudAdminLoad(){try{const g=(c,f,n)=>db.collection(c).orderBy(f,
  cUsers=u.docs.map(d=>d.data());cLogins=l.docs.map(d=>d.data());cLeads=q.docs.map(d=>d.data());cNews=n.docs.map(d=>d.data());cRender()}catch(e){console.warn("Admin data not loaded",e)}}
 
 if(CLOUD){
- const msg=c=>({"auth/email-already-in-use":"An account with this phone number already exists. Please log in.","auth/invalid-credential":"Wrong phone number or password.","auth/wrong-password":"Wrong phone number or password.","auth/user-not-found":"Wrong phone number or password.","auth/invalid-email":"Please check the phone number or email.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"No connection. Please check your internet and try again.","permission-denied":"Not allowed. Check the Firestore rules.","auth/unauthorized-domain":"This website address is not authorised in Firebase yet (Authentication > Settings > Authorized domains).","auth/popup-closed-by-user":"Google sign-in was cancelled.","auth/cancelled-popup-request":"Google sign-in was cancelled.","auth/popup-blocked":"Your browser blocked the Google pop-up. Please allow pop-ups and try again.","auth/operation-not-allowed":"Google sign-in is not switched on in Firebase yet.","cloud/not-ready":"Still connecting. Please try again in a moment."}[c]||"Something went wrong. Please try again.");
+ const msg=c=>({"auth/email-already-in-use":"An account with this phone number already exists. Please log in.","auth/invalid-credential":"Wrong phone number or password.","auth/wrong-password":"Wrong phone number or password.","auth/user-not-found":"Wrong phone number or password.","auth/invalid-email":"Please check the phone number or email.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"No connection. Please check your internet and try again.","permission-denied":"Not allowed. Check the Firestore rules.","auth/unauthorized-domain":"This website address is not authorised in Firebase yet (Authentication > Settings > Authorized domains).","auth/popup-closed-by-user":"Google sign-in was cancelled.","auth/cancelled-popup-request":"Google sign-in was cancelled.","auth/popup-blocked":"Your browser blocked the Google pop-up. Allow pop-ups for this site, or open the page in Chrome or Safari. You can also log in with your phone number.","auth/operation-not-allowed":"Google sign-in is not switched on in Firebase yet.","cloud/not-ready":"Still connecting. Please try again in a moment."}[c]||"Something went wrong. Please try again.");
  const need=()=>{if(!auth||!db)throw{code:"cloud/not-ready"}};
  const persist=k=>auth.setPersistence(k?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
  async function afterAuth(user,ev,prof){let p=prof;if(!p){const d=await db.doc("users/"+user.uid).get();p=d.exists?d.data():{name:"Friend",phone:user.email.split("@")[0],email:""}}
@@ -608,7 +608,7 @@ if(CLOUD){
   try{sessionStorage.setItem("lr_admin","1")}catch(x){}$("#aPw").value="";er.textContent="";showAdmin();cloudAdminLoad()}catch(x){er.textContent=msg(x.code).replace("phone number","email")+" ["+(x.code||x.message)+"]"}};
  document.querySelectorAll("[data-google]").forEach(x=>x.hidden=false);
  async function googleSignIn(){const set=t=>{$("#uLerr").textContent=t;$("#uSerr").textContent=t};set("");
-  try{need();await persist(true);const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),u=c.user,ref=db.doc("users/"+u.uid),d=await ref.get();let p;
+  try{need();if(/Opera Mini|FBAN|FBAV|Instagram|MicroMessenger|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent)){set("Google sign-in cannot open inside this browser. Please open this page in Chrome or Safari, or log in with your phone number instead.");return}const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),u=c.user,ref=db.doc("users/"+u.uid),d=await ref.get();let p;
    if(d.exists)p=d.data();else{p={name:u.displayName||"Friend",phone:"",email:(u.email||"").toLowerCase(),created:TS()};await ref.set(p)}
    $("#uKeep").checked=true;await afterAuth(u,d.exists?"login":"signup",p)}catch(x){set(msg(x.code))}}
  document.querySelectorAll("button[data-google]").forEach(b=>b.onclick=googleSignIn);
