@@ -118,6 +118,8 @@ section{padding:54px 0}.hero{padding:80px 0 90px}
 .lbox{background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:92vh;overflow:auto;position:relative;padding:28px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border:1.5px solid #dadce0;border-radius:8px;background:#fff;color:#3c4043;font:600 .95rem Poppins,sans-serif;cursor:pointer}.gbtn:hover{background:#f6f8fe}
 .gor{text-align:center;color:var(--mute);font-size:.8rem}
+.bk{background:var(--bg);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:10px}.bk h4{color:var(--blue);font-size:1.05rem}
+.bsum{font-size:.9rem;background:#fff;border:1px dashed #c9cfe8;border-radius:8px;padding:10px}.bsum b{color:var(--blue);font-size:1.15rem}.bnote{font-size:.78rem;color:var(--mute)}
 .uerr{color:#d92d20;font-size:.85rem;min-height:1.2em}
 .lbox h3{color:var(--blue);font-size:1.4rem;margin-bottom:4px}.lbox .lsub{color:var(--mute);font-size:.9rem;margin-bottom:16px}
 #lx,#ux,#px{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#eef0f8;font-size:1.3rem;cursor:pointer}
@@ -163,7 +165,7 @@ const CLOUD = !!FIREBASE_CONFIG.apiKey;
 const ADMIN_UIDS = ["UD521bJXvDY4Np8XvIyz0IqdAZz1","iBlppVTjikOh6qYCbpl5fZ8vnB62"];
 const ADMIN_EMAILS = ["princewillgeorge182@gmail.com"]; // allowed to open Admin once their email is verified (Google sign-in verifies it) // Firebase User UIDs allowed to open Admin (the Firestore rules do the real protection)
 const NEWSLETTER_EMAIL = "liveerightrealestate@gmail.com"; // every newsletter signup is emailed to this address (sent through FormSubmit.co)
-const STATES=["Lagos","Ogun","Abuja","Calabar","Enugu","Kaduna","Jos"],LOCS=["Lekki","Ikoyi","Yaba","Ikeja","Surulere","Ajah"],TYPES=["Rent","Buy","Shortlet","Managed"],KEY=CLOUD?"lr_cloud_cache":"lr_props_v1";
+const STATES=["Lagos","Ogun","Abuja","Calabar","Enugu","Kaduna","Jos"],LOCS=["Lekki","Ikoyi","Yaba","Ikeja","Surulere","Ajah"],TYPES=["Rent","Buy","Shortlet","Hotel","Managed"],KEY=CLOUD?"lr_cloud_cache":"lr_props_v1";
 function clean(p){const s=v=>String(v==null?"":v).replace(/[<>"`]/g,"").trim();
  let img=s(p.img);if(/^(javascript:|data:(?!image\/))/i.test(img))img="";
  const type=TYPES.includes(p.type)?p.type:"Rent",per=["year","month","night",""].includes(p.per)?p.per:(type==="Rent"?"year":"");
@@ -192,7 +194,7 @@ let properties=loadProps();
 </div></section>
 
 <div class="filter"><div class="wrap"><div class="fbar">
- <div><label>Type</label><select id="fType"><option value="">All types</option><option>Rent</option><option>Buy</option><option>Shortlet</option><option>Managed</option></select></div>
+ <div><label>Type</label><select id="fType"><option value="">All types</option><option>Rent</option><option>Buy</option><option>Shortlet</option><option>Hotel</option><option>Managed</option></select></div>
  <div><label>State / City</label><select id="fState"></select></div>
  <div><label>Area</label><select id="fLoc"><option value="">All areas</option></select></div>
  <div><label>Min Price (₦)</label><select id="fMin"><option value="0">No min</option><option value="1000000">1m</option><option value="3000000">3m</option><option value="5000000">5m</option><option value="50000000">50m</option><option value="200000000">200m</option></select></div>
@@ -414,7 +416,7 @@ function render(){
   <div class="cb"><div class="price">${naira(p.price)}${per(p)}</div>
   <h3>${p.name}</h3><div class="loc">📍 ${p.area}, ${p.state}</div>
   <div class="meta"><span>🛏 ${p.beds} bed</span><span>🛁 ${p.baths} bath</span></div>
-  <button class="btn b-bl" onclick="openM(${p.id})">View Details</button></div></article>`).join(""):`<div class="empty"><h3>No properties match your search</h3><p>Try widening your filters or <a href="#contact" style="color:var(--blue);font-weight:600">tell us what you need</a>.</p></div>`;
+  <button class="btn b-bl" onclick="openM(${p.id})">${["Shortlet","Hotel"].includes(p.type)?"View &amp; Book":"View Details"}</button></div></article>`).join(""):`<div class="empty"><h3>No properties match your search</h3><p>Try widening your filters or <a href="#contact" style="color:var(--blue);font-weight:600">tell us what you need</a>.</p></div>`;
 }
 $("#fState").innerHTML='<option value="">All states</option>'+STATES.map(v=>`<option>${v}</option>`).join("");
 ["fState","fType","fLoc","fMin","fMax","fBeds"].forEach(i=>$("#"+i).addEventListener("change",render));
@@ -429,8 +431,9 @@ function openM(id){
  <div class="meta" style="margin:8px 0"><span>🛏 ${p.beds} bed</span><span>🛁 ${p.baths} bath</span><span>📍 ${p.state}</span></div>
  <p style="color:var(--mute);font-size:.93rem">${p.desc}</p>
  <ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
- <div class="ag">👤 Your agent: <b>${p.agent}</b>, LiveeRight Real Estate</div>
+ <div class="ag">👤 Your agent: <b>${p.agent}</b>, LiveeRight Real Estate</div>${bookingHTML(p)}
  <a class="btn b-wa" style="width:100%;text-align:center" target="_blank" rel="noopener" href="${wa(`Hi LiveeRight, I'm interested in ${p.name} in ${p.area}.`)}">Chat on WhatsApp</a>`;
+ if(typeof initBooking==="function")initBooking(p);
  $("#modal").classList.add("open");document.body.style.overflow="hidden";
 }
 function closeM(){$("#modal").classList.remove("open");document.body.style.overflow=""}
@@ -472,7 +475,7 @@ function aOpen(id){const p=properties.find(x=>x.id===id),d=p||{id:"",name:"",are
 $("#aAdd").onclick=()=>aOpen(0);
 $("#eCancel").onclick=()=>{$("#aForm").hidden=true};
 $("#eImg").oninput=prev;
-$("#eType").onchange=()=>{if(!$("#eId").value)$("#ePer").value={Rent:"year",Managed:"year",Shortlet:"night"}[$("#eType").value]||""};
+$("#eType").onchange=()=>{if(!$("#eId").value)$("#ePer").value={Rent:"year",Managed:"year",Shortlet:"night",Hotel:"night"}[$("#eType").value]||""};
 $("#eFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);curImg=c.toDataURL("image/jpeg",.72);$("#eImg").value="(uploaded photo)";prev()};im.src=r.result};r.readAsDataURL(f)};
 $("#aForm").onsubmit=e=>{e.preventDefault();
  const v=$("#eImg").value.trim(),img=v==="(uploaded photo)"?curImg:v;
@@ -584,7 +587,7 @@ function cRender(){const r=t=>`<div style="padding:6px 0;border-bottom:1px solid
  $("#vN").textContent=cUsers.length;
  $("#vList").innerHTML=`<p style="margin:8px 0;font-weight:600">Registered visitors (${cUsers.length})</p>`+(cUsers.map(x=>r(`<b>${esc(x.name)}</b> · ${esc(x.phone)}${x.email?" · "+esc(x.email):""} · joined ${fmt(x.created)}`)).join("")||"<p>None yet.</p>")+`<p style="margin:14px 0 8px;font-weight:600">Recent sign-ins</p>`+(cLogins.map(x=>r(`<b>${esc(x.name)}</b> · ${esc(x.phone)} · ${x.event==="signup"?"Signed up":"Logged in"} · ${fmt(x.time)}`)).join("")||"<p>None yet.</p>");
  $("#qN").textContent=cLeads.length;
- $("#qList").innerHTML=cLeads.map(x=>r(`<b>${x.kind==="pickup"?"Pickup request":"Enquiry"}</b> · ${esc(x.name)} · ${esc(x.phone)} · ${x.kind==="pickup"?esc(x.from)+" → "+esc(x.to)+" · "+esc(x.day):esc(x.looking)+(x.budget?" · "+esc(x.budget):"")} · ${fmt(x.time)}`)).join("")||"<p>No enquiries yet.</p>";$("#nN").textContent=cNews.length;$("#nList").innerHTML=cNews.map(x=>r(esc(x.email)+" · "+fmt(x.time))).join("")||"<p>No subscribers yet.</p>"}
+ $("#qList").innerHTML=cLeads.map(x=>r(`<b>${({pickup:"Pickup request",booking:"Booking request"}[x.kind]||"Enquiry")}</b> · ${esc(x.name)} · ${esc(x.phone)} · ${x.kind==="pickup"?esc(x.from)+" → "+esc(x.to)+" · "+esc(x.day):x.kind==="booking"?esc(x.property)+" · "+esc(x.checkin)+" → "+esc(x.checkout)+" ("+esc(x.nights)+" nights) · ₦"+esc(Number(x.total).toLocaleString("en-NG")):esc(x.looking)+(x.budget?" · "+esc(x.budget):"")} · ${fmt(x.time)}`)).join("")||"<p>No enquiries yet.</p>";$("#nN").textContent=cNews.length;$("#nList").innerHTML=cNews.map(x=>r(esc(x.email)+" · "+fmt(x.time))).join("")||"<p>No subscribers yet.</p>"}
 async function cloudAdminLoad(){try{const g=(c,f,n)=>db.collection(c).orderBy(f,"desc").limit(n).get();
  const [u,l,q,n]=await Promise.all([g("users","created",200),g("logins","time",100),g("leads","time",100),g("newsletter","time",500)]);
  cUsers=u.docs.map(d=>d.data());cLogins=l.docs.map(d=>d.data());cLeads=q.docs.map(d=>d.data());cNews=n.docs.map(d=>d.data());cRender()}catch(e){console.warn("Admin data not loaded",e)}}
@@ -659,6 +662,41 @@ $("#nlF").addEventListener("submit",async e=>{e.preventDefault();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href='#admin']");if(!a)return;e.preventDefault();
  if(typeof openAdmin==="function")openAdmin();else{var el=document.getElementById("admin");if(el)el.classList.add("open")}});
 window.addEventListener("hashchange",function(){if(location.hash==="#admin"&&typeof openAdmin==="function")openAdmin()});
+</script>
+<script>
+const BOOKABLE=["Shortlet","Hotel"];
+function bookingHTML(p){if(!BOOKABLE.includes(p.type))return"";
+ const opts=(n,l)=>Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1} ${l}${i?"s":""}</option>`).join(""),hotel=p.type==="Hotel";
+ return `<div class="bk" id="bk"><h4>📅 Book your stay</h4>
+  <div class="g2"><div><label>Check-in</label><input type="date" id="bIn"></div><div><label>Check-out</label><input type="date" id="bOut"></div>
+  <div><label>Guests</label><select id="bG">${opts(12,"guest")}</select></div>${hotel?`<div><label>Rooms</label><select id="bR">${opts(10,"room")}</select></div>`:""}</div>
+  <div class="bsum" id="bSum"></div>
+  <div class="g2"><div><label>Your name</label><input id="bName" placeholder="Full name"></div><div><label>Phone</label><input id="bPhone" type="tel" placeholder="e.g. 0801 234 5678"></div></div>
+  <div><label>Notes (optional)</label><input id="bNote" placeholder="Arrival time, special requests..."></div>
+  <button class="btn b-or" type="button" id="bGo" disabled>Request booking on WhatsApp</button>
+  <p class="bnote">Nothing is charged online. We confirm availability, the final price and payment details with you on WhatsApp.</p></div>`}
+function initBooking(p){if(!$("#bk"))return;
+ const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),
+  dt=v=>new Date(v+"T00:00:00"),nice=v=>dt(v).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("#bIn").min=iso(new Date());
+ const ses=typeof getSession==="function"?getSession():null;if(ses){$("#bName").value=ses.name||"";$("#bPhone").value=ses.phone||""}
+ let state=null;
+ const calc=()=>{const a=$("#bIn").value,b=$("#bOut").value,go=$("#bGo");state=null;
+  if(a){const m=dt(a);m.setDate(m.getDate()+1);$("#bOut").min=iso(m)}
+  if(!a||!b){$("#bSum").textContent="Choose your check-in and check-out dates to see the total.";go.disabled=true;return}
+  const n=Math.round((dt(b)-dt(a))/864e5);
+  if(n<1){$("#bSum").textContent="Check-out must be after check-in.";go.disabled=true;return}
+  if(n>60){$("#bSum").textContent="For stays longer than 60 nights, please chat with us on WhatsApp for a custom price.";go.disabled=true;return}
+  const r=$("#bR")?+$("#bR").value:1,total=p.price*n*r;state={a,b,n,r,total};
+  $("#bSum").innerHTML=naira(p.price)+" × "+n+" night"+(n>1?"s":"")+(r>1?" × "+r+" rooms":"")+"<br>Total: <b>"+naira(total)+"</b>";
+  go.disabled=!($("#bName").value.trim()&&$("#bPhone").value.trim())};
+ ["bIn","bOut","bG","bR","bName","bPhone"].forEach(id=>{const e=$("#"+id);if(e){e.addEventListener("input",calc);e.addEventListener("change",calc)}});
+ calc();
+ $("#bGo").onclick=()=>{if(!state)return;const g=$("#bG").value,nm=$("#bName").value.trim(),ph=$("#bPhone").value.trim(),nt=$("#bNote").value.trim();
+  const msg=["Hi LiveeRight, I'd like to book:","","Property: "+p.name+", "+p.area+", "+p.state,"Check-in: "+nice(state.a),"Check-out: "+nice(state.b),"Nights: "+state.n,($("#bR")?"Rooms: "+state.r:null),"Guests: "+g,"Price per night: "+naira(p.price),"Estimated total: "+naira(state.total),"","Name: "+nm,"Phone: "+ph,"Notes: "+(nt||"-"),"","Please confirm availability and payment details."].filter(x=>x!==null).join("\n");
+  saveLead("booking",{name:nm,phone:ph,property:p.name+", "+p.area,checkin:state.a,checkout:state.b,nights:state.n,rooms:state.r,guests:+g,total:state.total,note:nt});
+  const url=wa(msg);window.open(url,"_blank");
+  $("#bSum").innerHTML='✅ Your booking request is ready. Tap <b>Send</b> in WhatsApp to finish. If WhatsApp did not open, <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;text-decoration:underline">tap here</a>.'}}
 </script>
 </body>
 </html>
